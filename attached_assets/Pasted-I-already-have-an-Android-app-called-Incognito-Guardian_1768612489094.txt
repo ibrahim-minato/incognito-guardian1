@@ -1,0 +1,81 @@
+I already have an Android app called "Incognito Guardian".
+Paystack payment integration is already added and working.
+
+Now I want you to EXTEND the app with the following FEATURES while keeping the existing code intact.
+
+GOALS:
+This is a parental-control app that blocks incognito/private browsing on Android phones.
+
+FEATURES TO ADD:
+
+1. PARENTAL PIN / ADMIN LOCK
+- Create a secure parental PIN system.
+- Require the PIN to:
+  - Open settings
+  - Disable protection
+  - Uninstall the app
+- Store the PIN securely (hashed, not plain text).
+
+2. UNINSTALL & TAMPER PROTECTION
+- Detect uninstall attempts.
+- Prevent force-stop where possible.
+- Show a warning screen if tampering is detected.
+- Log all tampering attempts.
+
+3. INCOGNITO ATTEMPT TRACKING
+- Track incognito/private mode attempts across:
+  - Chrome
+  - Samsung Internet
+  - Firefox
+  - Edge
+- Log:
+  - Date
+  - Time
+  - Browser used
+- Save logs locally (SharedPreferences or Room DB).
+
+4. ATTEMPT LIMIT ACTIONS
+- Allow parent to set max attempts (default = 3).
+- When limit is reached:
+  - Block the browser
+  - Show a lock/warning screen
+  - Trigger parent alert
+
+5. PARENT ALERTS
+- Send alert when:
+  - Attempt limit is reached
+  - App tampering is detected
+- For prototype:
+  - Use local notifications
+- Structure code so SMS/email can be added later.
+
+6. PREMIUM FEATURE LOCK (Paystack)
+- Lock advanced features behind successful Paystack payment:
+  - Parent alerts
+  - Attempt history
+  - Custom schedules
+- Store payment status locally and verify before unlocking features.
+
+7. UI REQUIREMENTS
+- Simple, clean UI:
+  - Dashboard (Protection ON/OFF, attempts today)
+  - Logs screen
+  - Settings screen (PIN, attempt limit)
+- Add clear comments explaining logic.
+
+8. TECHNICAL REQUIREMENTS
+- Kotlin
+- Android Accessibility Service or Usage Stats API
+- Background service that restarts on reboot
+- Include required permissions in AndroidManifest.xml
+- Add comments explaining limitations due to Android security
+
+9. OUTPUT
+- Provide full updated Android project code
+- Explain how to test on a real Android device
+- Clearly mark where future features (SMS, dashboard) can be added
+
+IMPORTANT:
+Do NOT remove existing Paystack code.
+Extend and refactor cleanly.
+Follow Google Play parental-control safety guidelines.
